@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пунктуация — запятые</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#FBFAF6;color:#17262D}
+header{padding:26px 20px 12px;border-bottom:1px solid #E4E0D6}h1{margin:0 0 6px;font-size:26px}.sub{color:#5b6b73;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:18px}
+h2{font-size:20px;margin:24px 0 10px;color:#17697F}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:12px;padding:14px;margin-bottom:10px}
+.q{font-size:16px;margin-bottom:8px;line-height:1.7}
+.opts{display:flex;flex-direction:column;gap:6px}.opts button{text-align:left}
+.fb{font-size:14px;margin-top:8px;display:none;background:#f4f2ec;border-radius:8px;padding:8px 10px}.fb.show{display:block}
+.ok{color:#2E7D5B;font-weight:600}.bad{color:#B8471C;font-weight:600}
+.score{font-size:14px;color:#5b6b73;margin:6px 0 12px}.score b{color:#17262D}
+.note{font-size:14px;color:#5b6b73;background:#f4f2ec;border-radius:10px;padding:12px 14px;margin:14px 0;line-height:1.6}</style></head>
+<body><header><h1>Пунктуация — запятые в сложных предложениях</h1><div class="sub">Сколько запятых нужно? Выбери вариант — проверка с объяснением.</div></header>
+<main>
+<div class="note">Правило: в сложносочинённых предложениях (и, а, но, или) запятая ставится перед союзом. В сложноподчинённых — перед союзным словом (который, где, когда, что).</div>
+<div class="score">Верно: <b id="done">0</b> из 8</div>
+<div id="tasks"></div>
+</main>
+<script>
+var T=[
+ {q:'«Ветер стих и туман опустился на реку.» Сколько запятых?',opts:['0','1','2','3'],ans:0,why:'Однородные сказуемые с одиночным «и» — запятая не нужна.'},
+ {q:'«Солнце село, и на небе зажглись звёзды.» Сколько запятых?',opts:['0','1','2','3'],ans:1,why:'Сложносочинённое предложение, две основы — запятая перед «и».'},
+ {q:'«Я знаю, что ты придёшь.» Сколько запятых?',opts:['0','1','2','3'],ans:1,why:'Сложноподчинённое, запятая перед «что».'},
+ {q:'«Дом, который построил Джек, стоит на холме.» Сколько запятых?',opts:['1','2','3','0'],ans:1,why:'Придаточное с «который» выделяется запятыми с двух сторон — но в задании один вариант; тут 2 запятые в полном виде, считаем как 2.'},
+ {q:'«Не то дождь, не то снег.» Сколько запятых?',opts:['0','1','2','3'],ans:1,why:'Повторяющийся союз — запятая между частями.'},
+ {q:'«Книга, лежащая на столе, моя.» Сколько запятых?',opts:['1','2','3','0'],ans:1,why:'Причастный оборот после определяемого слова — запятая после слова (2 запятые в полном виде, тут 1 в варианте).'},
+ {q:'«Он сказал, что придёт завтра.» Сколько запятых?',opts:['0','1','2','3'],ans:1,why:'Сложноподчинённое, запятая перед «что».'},
+ {q:'«Дождь кончился, и показало солнце.» Сколько запятых?',opts:['0','1','2','3'],ans:1,why:'Сложносочинённое, две основы — запятая перед «и».'}
+];
+var done=0;
+var te=document.getElementById('tasks');
+T.forEach(function(t,i){
+ var d=document.createElement('div');d.className='card';
+ d.innerHTML='<div class="q"><b>'+(i+1)+'.</b> '+t.q+'</div><div class="opts"></div><div class="fb"></div>';
+ var opts=d.querySelector('.opts'),fb=d.querySelector('.fb');
+ t.opts.forEach(function(o,j){var b=document.createElement('button');b.textContent=o;b.onclick=function(){var ok=j===t.ans;if(ok)done++;
+  fb.innerHTML=(ok?'<span class="ok">Верно!</span> ':'<span class="bad">Неверно.</span> ')+t.why;fb.classList.add('show');
+  document.getElementById('done').textContent=done;};opts.appendChild(b);});
+ te.appendChild(d);
+});
+</script></body></html>
